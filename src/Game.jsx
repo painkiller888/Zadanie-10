@@ -1,33 +1,16 @@
-import { useState } from "react";
-import GameLayout from "./game-layout";
-import { STATUS } from "./components/constants/status";
-import { PLAYER } from "./components/constants/player";
-import handleCellClick from "./handlers/handle-cell-click";
-import handleRestart from "./handlers/handle-restart";
+import { useDispatch } from './redux-manager';
+import GameLayout from './game-layout';
+import { RESTART_GAME } from './actions';
+
 
 function Game() {
-  const [status, setStatus] = useState(STATUS.TURN);
-  const [currentPlayer, setCurrentPlayer] = useState(PLAYER.CROSS);
-  const [field, setField] = useState(new Array(9).fill(PLAYER.NOBODY));
-
-  const state = {
-    status,
-    setStatus,
-    currentPlayer,
-    setCurrentPlayer,
-    field,
-    setField,
+  const dispatch = useDispatch();
+  const handleRestart = () => {
+    dispatch(RESTART_GAME)
   };
 
-  return (
-    <GameLayout
-      status={status}
-      currentPlayer={currentPlayer}
-      field={field}
-      handleCellClick={(cellIndex) => handleCellClick(state, cellIndex)}
-      handleRestart= {() => handleRestart(state)}
-    />
-  );
+
+	return <GameLayout handleRestart={handleRestart} />;
 }
 
 export default Game;

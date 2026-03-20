@@ -1,9 +1,10 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import Game from './Game.jsx'
 
+import { createRoot } from 'react-dom/client'
+import Game from './Game.jsx';
+import { ReduxRenderer } from './redux-manager.jsx';
+import { store } from './store.jsx';
 createRoot(document.getElementById('root')).render(
-  <StrictMode>
+  <ReduxRenderer store={store}>
     <Game />
-  </StrictMode>,
+  </ReduxRenderer>,
 )
