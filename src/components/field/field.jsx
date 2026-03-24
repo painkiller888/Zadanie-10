@@ -1,12 +1,16 @@
-import { useReduxState,useDispatch } from "../../redux-manager";
+import { useSelector,useDispatch } from "react-redux";
 import FieldLayout from "./field-layout"
 import { PLAYER } from "../constants/player";
 import { STATUS } from "../constants/status";
 import checkWin from "../../utils/check-win";
 import { setCurrentPlayer,setField,setStatus } from "../../actions";
+import { selectCurrentPlayer,selectField,selectStatus } from "../../selectors";
 
 function Field () {
-   const {status, field, currentPlayer} = useReduxState();
+   const status = useSelector(selectStatus);
+   const currentPlayer = useSelector(selectCurrentPlayer);
+   const field = useSelector(selectField);
+
    const dispatch = useDispatch();
 
    const handleCellClick = (cellIndex) => {

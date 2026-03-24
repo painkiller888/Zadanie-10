@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import Field from './components/field/field';
-import Information from './components/information/information';
+import {Information} from './components/information/information';
 import styles from './game.module.css';
 
 

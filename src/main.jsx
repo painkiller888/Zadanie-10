@@ -1,10 +1,11 @@
 
 import { createRoot } from 'react-dom/client'
 import Game from './Game.jsx';
-import { ReduxRenderer } from './redux-manager.jsx';
+import { Provider } from 'react-redux';
 import { store } from './store.jsx';
+
 createRoot(document.getElementById('root')).render(
-  <ReduxRenderer store={store}>
+  <Provider store={store}>
     <Game />
-  </ReduxRenderer>,
+  </Provider>,
 )
