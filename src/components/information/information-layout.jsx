@@ -1,10 +1,11 @@
- import PropTypes from "prop-types";
-function InformationLayout ({information}) {
-return (
-    <div>{information}</div>
-)
+import { Component } from 'react';
+import PropTypes from 'prop-types';
+
+export class InformationLayout extends Component {
+	render() {
+		return <div>{this.props.information}</div>;
+	}
 }
-export default InformationLayout
 
 InformationLayout.propTypes = {
 	information: PropTypes.string,

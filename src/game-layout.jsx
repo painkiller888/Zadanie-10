@@ -1,22 +1,24 @@
+import { Component } from 'react';
 import PropTypes from 'prop-types';
-import Field from './components/field/field';
-import {Information} from './components/information/information';
-import styles from './game.module.css';
+import { Field } from './components/field/field';
+import { Information } from './components/information/information';
 
-
-function GameLayout({ handleRestart }) {
-	return (
-		<div className={styles.game}>
-			<Information />
-			<Field />
-			<button className={styles.restartButton} onClick={handleRestart}>
-				Начать заново
-			</button>
-		</div>
-	);
+export class GameLayout extends Component {
+	render() {
+		return (
+			<div className="flex flex-col items-center max-w-xs my-12 mx-auto">
+				<Information />
+				<Field />
+				<button
+					className="text-sm bg-gray-100 border border-black rounded-sm px-1.5"
+					onClick={this.props.handleRestart}
+				>
+					Начать заново
+				</button>
+			</div>
+		);
+	}
 }
-
-export default GameLayout;
 
 GameLayout.propTypes = {
 	handleRestart: PropTypes.func,

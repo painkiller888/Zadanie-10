@@ -1,16 +1,27 @@
-import { useDispatch } from 'react-redux';
-import GameLayout from './game-layout';
+import { Component } from 'react';
+import PropTypes from 'prop-types';
+import { connect } from 'react-redux';
+import {GameLayout} from './game-layout';
 import { RESTART_GAME } from './actions';
 
 
-function Game() {
-  const dispatch = useDispatch();
-  const handleRestart = () => {
-    dispatch(RESTART_GAME)
-  };
+export class GameContainer extends Component {
+  render() {
 
 
-	return <GameLayout handleRestart={handleRestart} />;
+
+	return <GameLayout handleRestart={this.props.handleRestart} />;
 }
 
-export default Game;
+}
+
+const mapDispatchToProps = (dispatch) => ({
+  handleRestart: () => dispatch(RESTART_GAME),
+})
+
+
+export const Game = connect(null,mapDispatchToProps)(GameContainer);
+
+GameContainer.propTypes = {
+  handleRestart: PropTypes.func.isRequired,
+}
